@@ -1338,6 +1338,14 @@
     });
     return out;
   }
+  // «Карты» в карточке маркера: открыть точку сразу в Google Картах (там — «Маршрут», «Поделиться» и т. д.)
+  ICONS.gmaps = '<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>';
+  function openInMaps(m) {
+    const lat = Number(m.lat), lng = Number(m.lng);
+    const B = window.AndroidBridge;
+    if (B && B.openMap) { try { B.openMap(lat, lng, m.name || tr('Маркер')); return; } catch (e) { /* ниже — ссылка */ } }
+    window.open(`https://www.google.com/maps/search/?api=1&query=${lat.toFixed(6)},${lng.toFixed(6)}`, '_blank');
+  }
   ICONS.editpts = '<path d="M4 18l5-8 6 4 5-9"/><circle cx="4" cy="18" r="2"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="14" r="2"/><circle cx="20" cy="5" r="2"/>';
   var LEDIT_REMAP = (L, newPts, ids, opt) => planApply(remapPlan(L, newPts, ids, opt));   // для «продолжить линию»
 

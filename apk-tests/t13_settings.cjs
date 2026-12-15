@@ -44,6 +44,10 @@ const ok = (l, c, x) => { if (!c) bad++; console.log((c ? '  ок     ' : '  О�
   await page.click('#mSheet .tb-item:has-text("Поделиться")'); await H.sleep(400);
   const calls = await page.evaluate(() => window.__bridgeCalls.filter((c) => c.name === 'shareText').map((c) => c.args[0]));
   ok('сразу системное «Поделиться» (shareText)', calls.length === 1 && calls[0].includes('44.429522, 8.858613') && calls[0].includes('google.com/maps'), calls);
+  await page.click('#mSheet .tb-item:has-text("Карты")'); await H.sleep(300);
+  const maps = await page.evaluate(() => window.__bridgeCalls.filter((c) => c.name === 'openMap').map((c) => c.args));
+  ok('«Карты» открывает маркер в Google Картах (openMap)', maps.length === 1 && Math.abs(maps[0][0] - 44.429522) < 1e-6 && Math.abs(maps[0][1] - 8.858613) < 1e-6 && maps[0][2] === '25', maps);
+  await page.screenshot({ path: H.SP + '/tests/shots/t13_card.png' });
   ok('своего окна с кнопками нет', await page.evaluate(() => document.getElementById('sheet').classList.contains('hidden')));
   ok('ошибок нет', !page.errors.length, page.errors);
   console.log(bad ? `\nОШИБОК: ${bad}` : '\nВСЕ ПРОВЕРКИ ПРОШЛИ');

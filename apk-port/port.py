@@ -378,6 +378,7 @@ T = [
     ('Длина слоёв изменится', 'La lunghezza degli strati cambierà', 'Layer lengths will change'),
     ('Линия сохранена', 'Linea salvata', 'Line saved'),
     ('Точки', 'Punti', 'Points'),
+    ('Карты', 'Mappe', 'Maps'),
     ('Изменить точки на карте', 'Modifica i punti sulla mappa', 'Edit points on the map'),
     ('Закрепить наверху', 'Fissa in alto', 'Pin to top'),
     ('Открепить', 'Sblocca', 'Unpin'),
@@ -1024,6 +1025,10 @@ rep("""  function draw() {
   function drawReal() {
     const W = innerWidth, H = innerHeight;
     parkedReels = [];""")
+# карточка маркера: «Карты» — сразу открыть маркер в Google Картах (системное «Поделиться» Google Карты не показывает)
+rep("""        { label: 'Поделиться', icon: 'target', onclick: () => shareMarker(m) },""",
+    """        { label: 'Карты', icon: 'gmaps', onclick: () => openInMaps(m) },
+        { label: 'Поделиться', icon: 'target', onclick: () => shareMarker(m) },""")
 rep("""      actions: canModify(l) ? [
         { label: 'Настройки', icon: 'pencil', onclick: () => { closeMSheet(); editLine(l); } },""",
     """      actions: canModify(l) ? [
